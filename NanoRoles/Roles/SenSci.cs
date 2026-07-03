@@ -13,7 +13,7 @@ namespace NanoRoles.Roles
         public override uint Id { get; set; } = 7;
         public override string Name { get; set; } = "Ст. Н.С.";
         public override string Description { get; set; } = "3 C";
-        public override RoleTypeId Role { get; set; } = RoleTypeId.Scientist;
+        public override RoleTypeId BaseRole { get; } = RoleTypeId.Scientist;
         public override List<string> Inventory { get; set; } = new List<string>()
         {
             ItemType.KeycardResearchCoordinator.ToString(),
@@ -21,7 +21,7 @@ namespace NanoRoles.Roles
             ItemType.Radio.ToString()
         };
 
-        public override string CustomInfo { get; set; } = "Ст. Научный сотрудник";
+        public override string CustomInfo { get; set; } = "<color=white>Ст. Научный сотрудник</color>";
         public override int MaxHealth { get; set; } = 100;
         public override string Clearance => "3";
         public override string Class => "C";

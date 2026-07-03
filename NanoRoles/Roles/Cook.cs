@@ -14,7 +14,7 @@ namespace NanoRoles.Roles
         public override string Name { get; set; } = "Повар";
         public override string Description { get; set; } = "0 D";
 
-        public override RoleTypeId Role { get; set; } = RoleTypeId.ClassD;
+        public override RoleTypeId BaseRole { get; } = RoleTypeId.ClassD;
 
         public override List<string> Inventory { get; set; } = new List<string>()
         {
@@ -22,7 +22,7 @@ namespace NanoRoles.Roles
             ItemType.Coin.ToString()
         };
 
-        public override string CustomInfo { get; set; } = "Повар";
+        public override string CustomInfo { get; set; } = "<color=pink>Повар</color>";
         public override int MaxHealth { get; set; } = 100;
         public override string Clearance => "0";
         public override string Class => "D";

@@ -1,6 +1,5 @@
 ﻿using Exiled.API.Extensions;
 using Exiled.API.Features;
-using Exiled.CustomItems;
 using Exiled.CustomItems.API.Features;
 using Exiled.CustomRoles.API.Features;
 using PlayerRoles;
@@ -16,11 +15,12 @@ namespace NanoRoles.Resources
 {
     public abstract class CustomRoleBase : CustomRole
     {
+        public abstract RoleTypeId BaseRole { get; }
         public abstract string Clearance { get; }
         public abstract string Class { get; }
         public virtual NanoRoleFlag CustomRoleFlags => NanoRoleFlag.None;
         public virtual string Prefix { get; set; } = "";
-        public virtual List<uint> Ci_ids { get; set; } = new List<uint>();
+        public virtual List<int> Ci_ids { get; set; } = new List<int>();
         // 1 - D-number 2 - Has Name/Surname 3 - Has callsign.
 
         private static readonly System.Random random = new System.Random();
@@ -65,14 +65,9 @@ namespace NanoRoles.Resources
                     break;
             }
 
-            foreach (uint ci_id in Ci_ids)
+            foreach (int ci_id in Ci_ids)
             {
-                CustomItem item = CustomItem.Get(ci_id);
-
-                if (item != null)
-                {
-                    item.Give(player);
-                }
+                CustomItem.TryGive(player, (uint)ci_id, false);
             }
 
             base.RoleAdded(player);
