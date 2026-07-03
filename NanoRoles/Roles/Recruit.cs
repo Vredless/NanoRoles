@@ -20,7 +20,7 @@ namespace NanoRoles.Roles
             ItemType.Medkit.ToString(),
             ItemType.Radio.ToString()
         };
-        public override List<int> Ci_ids { get; set; } = new List<int>()
+        public override List<uint> Ci_ids { get; set; } = new List<uint>()
         {
             1 // GBS-32
         };
