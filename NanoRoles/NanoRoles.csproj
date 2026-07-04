@@ -107,17 +107,24 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Config.cs" />
+    <Compile Include="Handler.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resources\CustomRoleBase.cs" />
     <Compile Include="Resources\NanoRoleFlag.cs" />
     <Compile Include="Roles\ClassD.cs" />
     <Compile Include="Roles\Cook.cs" />
+    <Compile Include="Roles\Engineer.cs" />
     <Compile Include="Roles\Janitor.cs" />
     <Compile Include="Roles\JunSci.cs" />
+    <Compile Include="Roles\Medic.cs" />
     <Compile Include="Roles\Recruit.cs" />
     <Compile Include="Roles\ResCoord.cs" />
     <Compile Include="Roles\Scientist.cs" />
+    <Compile Include="Roles\SecurityCpt.cs" />
+    <Compile Include="Roles\SecurityLeut.cs" />
+    <Compile Include="Roles\SecurityPvt.cs" />
+    <Compile Include="Roles\SecuritySrg.cs" />
     <Compile Include="Roles\SenSci.cs" />
     <Compile Include="Roles\TemplateRole.cs" />
   </ItemGroup>

@@ -11,5 +11,8 @@ namespace NanoRoles
     {
         public bool IsEnabled { get; set; } = true;
         public bool Debug { get; set; } = false;
+        public int UniqueClassDChance { get; set; } = 20;
+        public int UniqueSciChance { get; set; } = 20;
+        public int UniqueGuardChance { get; set; } = 20;
     }
 }
