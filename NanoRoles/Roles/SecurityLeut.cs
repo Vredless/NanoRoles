@@ -34,7 +34,7 @@ namespace NanoRoles.Roles
         public override string Clearance => "3";
         public override string Class => "C";
         public override NanoRoleFlag CustomRoleFlags => NanoRoleFlag.HasCallsign;
-        public override string Prefix { get; set; } = "Агент";
+        public override string Prefix { get; set; } = "Офицер";
         public override Dictionary<AmmoType, ushort> Ammo { get; set; } = new Dictionary<AmmoType, ushort>()
         {
             { AmmoType.Nato9, 90 }

@@ -106,8 +106,22 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CI_Roles\Alpha.cs" />
+    <Compile Include="CI_Roles\Beta.cs" />
+    <Compile Include="CI_Roles\Gamma.cs" />
     <Compile Include="Config.cs" />
     <Compile Include="Handler.cs" />
+    <Compile Include="MTF_Roles\Capt.cs" />
+    <Compile Include="MTF_Roles\Nu7SquadCom.cs" />
+    <Compile Include="MTF_Roles\Nu7SquadOper.cs" />
+    <Compile Include="MTF_Roles\Pvt.cs" />
+    <Compile Include="MTF_Roles\ReconCom.cs" />
+    <Compile Include="MTF_Roles\ReconOper.cs" />
+    <Compile Include="MTF_Roles\Spec049.cs" />
+    <Compile Include="MTF_Roles\Spec096.cs" />
+    <Compile Include="MTF_Roles\Spec173.cs" />
+    <Compile Include="MTF_Roles\Spec939.cs" />
+    <Compile Include="MTF_Roles\Srg.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resources\CustomRoleBase.cs" />
