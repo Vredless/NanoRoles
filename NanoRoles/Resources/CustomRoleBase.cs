@@ -114,7 +114,7 @@ namespace NanoRoles.Resources
         {
             while (player != null && player.IsConnected && player.IsAlive)
             {
-                player.ShowHint($"<align=left><voffset=-21em><size=24><b>           <i>{player.DisplayNickname}</i> ({clearance}|{pcls})</b></size></voffset></align>", 2.1f);
+                player.ShowHint($"<align=left><voffset=-21em><size=24><b>           {player.DisplayNickname} ({clearance}|{pcls})</b></size></voffset></align>", 2.1f);
 
                 yield return Timing.WaitForSeconds(2f);
             }

@@ -14,7 +14,7 @@ namespace NanoRoles.CI_Roles
         public override uint Id { get; set; } = 28;
         public override string Name { get; set; } = "Бета";
         public override string Description { get; set; } = "? ?";
-        public override RoleTypeId Role { get; set; } = RoleTypeId.FacilityGuard;
+        public override RoleTypeId Role { get; set; } = RoleTypeId.ChaosMarauder;
         public override List<string> Inventory { get; set; } = new List<string>()
         {
             ItemType.KeycardChaosInsurgency.ToString(),

@@ -9,12 +9,12 @@ using System.Threading.Tasks;
 
 namespace NanoRoles.MTF_Roles
 {
-    internal class Pvt : CustomRoleBase
+    public class Pvt : CustomRoleBase
     {
         public override uint Id { get; set; } = 18;
         public override string Name { get; set; } = "Рядовой МОГ Epsilon 11";
         public override string Description { get; set; } = "3 ?";
-        public override RoleTypeId Role { get; set; } = RoleTypeId.FacilityGuard;
+        public override RoleTypeId Role { get; set; } = RoleTypeId.NtfPrivate;
         public override List<string> Inventory { get; set; } = new List<string>()
         {
             ItemType.KeycardMTFPrivate.ToString(),

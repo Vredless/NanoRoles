@@ -25,9 +25,8 @@ namespace NanoRoles
             Handler h = new Handler();
             Exiled.CustomRoles.API.Features.CustomRole.RegisterRoles(false);
             Exiled.Events.Handlers.Player.Spawned += h.SpawnHandler;
-            Exiled.Events.Handlers.Server.RespawnedTeam += h.WaveHandler;
+            Exiled.Events.Handlers.Server.RespawningTeam += h.WaveHandler;
             Exiled.Events.Handlers.Server.RoundStarted += h.Culler;
-            Exiled.Events.Handlers.Cassie.SendingCassieMessage += h.CassieHandler;
             base.OnEnabled();
         }
         public override void OnDisabled()
@@ -35,9 +34,8 @@ namespace NanoRoles
             Handler h = null;
             Exiled.CustomRoles.API.Features.CustomRole.UnregisterRoles();
             Exiled.Events.Handlers.Player.Spawned -= h.SpawnHandler;
-            Exiled.Events.Handlers.Server.RespawnedTeam -= h.WaveHandler;
+            Exiled.Events.Handlers.Server.RespawningTeam -= h.WaveHandler;
             Exiled.Events.Handlers.Server.RoundStarted -= h.Culler;
-            Exiled.Events.Handlers.Cassie.SendingCassieMessage -= h.CassieHandler;
             base.OnDisabled();
         }
     }

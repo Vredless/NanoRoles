@@ -2,6 +2,7 @@
 using Exiled.CustomRoles.API.Features;
 using Exiled.Events.EventArgs.Cassie;
 using Exiled.Events.EventArgs.Player;
+using MEC;
 using NanoRoles.CI_Roles;
 using NanoRoles.MTF_Roles;
 using NanoRoles.Roles;
@@ -94,103 +95,110 @@ namespace NanoRoles
                 }
             }
         }
-        public void WaveHandler(Exiled.Events.EventArgs.Server.RespawnedTeamEventArgs ev)
+        public void WaveHandler(Exiled.Events.EventArgs.Server.RespawningTeamEventArgs ev)
         {
-            #region Chaos Insurgency
-            if (ev.Wave.TargetFaction == PlayerRoles.Faction.FoundationEnemy)
+            ev.IsAllowed = false;
+            Timing.CallDelayed(0.1f, () =>
             {
-                foreach (Player p in ev.Players)
+                #region Chaos Insurgency
+                if (ev.Wave.Team == PlayerRoles.Team.ChaosInsurgency)
                 {
-                    if (p.Role.Type == PlayerRoles.RoleTypeId.ChaosRifleman || p.Role.Type == PlayerRoles.RoleTypeId.ChaosConscript)
-                    {
-                        Alpha tgrole = new Alpha();
-                        tgrole.AddRole(p);
-                    }
-
-                    if (p.Role.Type == PlayerRoles.RoleTypeId.ChaosMarauder)
-                    {
-                        Beta tgrole = new Beta();
-                        tgrole.AddRole(p);
-                    }
-
-                    if (p.Role.Type == PlayerRoles.RoleTypeId.ChaosRepressor)
-                    {
-                        Gamma tgrole = new Gamma();
-                        tgrole.AddRole(p);
-                    }
-                }
-                if (!ishacked)
-                {
-                    Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ChaosCassie, Plugin.cfg.ChaosCassieT);
-                }
-                else
-                {
-                    Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ChaosLikeMTFCassie, Plugin.cfg.ChaosLikeMTFCassieT);
-                }
-            }
-            #endregion
-            #region Mobile Task Forces
-            if (ev.Wave.TargetFaction == PlayerRoles.Faction.FoundationStaff)
-            {
-                if (mtfwaves == 0)
-                {
+                    int T3 = 1;
+                    int T2 = 2;
                     foreach (Player p in ev.Players)
                     {
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfPrivate)
+                        if (T3 > 0)
                         {
-                            ReconOper tgrole = new ReconOper();
+                            Gamma tgrole = new Gamma();
                             tgrole.AddRole(p);
+                            T3--;
                         }
 
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfSergeant || p.Role.Type == PlayerRoles.RoleTypeId.NtfSpecialist)
+                        if (T2 > 0 && p.Role.Type != PlayerRoles.RoleTypeId.ChaosRepressor)
                         {
-                            ReconOper tgrole = new ReconOper();
+                            Beta tgrole = new Beta();
                             tgrole.AddRole(p);
+                            T2--;
                         }
 
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfCaptain)
+                        if (p.Role.Type != PlayerRoles.RoleTypeId.ChaosRepressor && p.Role.Type != PlayerRoles.RoleTypeId.ChaosMarauder)
                         {
-                            ReconCom tgrole = new ReconCom();
+                            Alpha tgrole = new Alpha();
                             tgrole.AddRole(p);
                         }
                     }
-                    Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ReconCassie, Plugin.cfg.ReconCassieT);
-                }
-                if (mtfwaves > 0)
-                {
-                    foreach (Player p in ev.Players)
+                    if (!ishacked)
                     {
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfPrivate)
-                        {
-                            Pvt tgrole = new Pvt();
-                            tgrole.AddRole(p);
-                        }
-
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfSergeant || p.Role.Type == PlayerRoles.RoleTypeId.NtfSpecialist)
-                        {
-                            Srg tgrole = new Srg();
-                            tgrole.AddRole(p);
-                        }
-
-                        if (p.Role.Type == PlayerRoles.RoleTypeId.NtfCaptain)
-                        {
-                            Capt tgrole = new Capt();
-                            tgrole.AddRole(p);
-                        }
+                        Exiled.API.Features.Cassie.Clear();
+                        Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ChaosCassie, Plugin.cfg.ChaosCassieT);
                     }
-                    Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.E11Cassie, Plugin.cfg.E11CassieT);
+                    else
+                    {
+                        Exiled.API.Features.Cassie.Clear();
+                        Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ChaosLikeMTFCassie, Plugin.cfg.ChaosLikeMTFCassieT);
+                    }
                 }
-            }
-            #endregion
+                #endregion
+                #region Mobile Task Forces
+                if (ev.Wave.Team == PlayerRoles.Team.FoundationForces)
+                {
+                    if (mtfwaves == 0)
+                    {
+                        int T3 = 1;
+                        foreach (Player p in ev.Players)
+                        {
+                            if (T3 > 0)
+                            {
+                                ReconCom tgrole = new ReconCom();
+                                tgrole.AddRole(p);
+                                T3--;
+                            }
+                            if (p.Role.Type != PlayerRoles.RoleTypeId.NtfCaptain)
+                            {
+                                ReconOper tgrole = new ReconOper();
+                                tgrole.AddRole(p);
+                            }
+                            
+                        }
+                        Exiled.API.Features.Cassie.Clear();
+                        Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.ReconCassie, Plugin.cfg.ReconCassieT);
+                    }
+                    if (mtfwaves > 0)
+                    {
+                        int T3 = 1;
+                        int T2 = 2;
+                        foreach (Player p in ev.Players)
+                        {
+                            if (T3 > 0)
+                            {
+                                Capt tgrole = new Capt();
+                                tgrole.AddRole(p);
+                                T3--;
+                            }
+                            if (T2 > 0 && p.Role.Type != PlayerRoles.RoleTypeId.NtfCaptain)
+                            {
+                                Srg tgrole = new Srg();
+                                tgrole.AddRole(p);
+                                T2--;
+                            }
+                            if (p.Role.Type != PlayerRoles.RoleTypeId.NtfCaptain && p.Role.Type != PlayerRoles.RoleTypeId.NtfSergeant)
+                            {
+                                Pvt tgrole = new Pvt();
+                                tgrole.AddRole(p);
+                            }
+                        }
+                        Exiled.API.Features.Cassie.Clear();
+                        Exiled.API.Features.Cassie.MessageTranslated(Plugin.cfg.E11Cassie, Plugin.cfg.E11CassieT);
+                    }
+                }
+                mtfwaves++;
+                #endregion
+            });
         }
         public void Culler()
         {
             mtfwaves = 0;
             ishacked = false;
-        }
-        public void CassieHandler(SendingCassieMessageEventArgs ev)
-        {
-            ev.IsAllowed = false;
         }
     }
 }

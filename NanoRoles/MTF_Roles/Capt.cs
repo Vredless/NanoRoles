@@ -14,7 +14,7 @@ namespace NanoRoles.MTF_Roles
         public override uint Id { get; set; } = 16;
         public override string Name { get; set; } = "Капитан МОГ E-11";
         public override string Description { get; set; } = "4 ?";
-        public override RoleTypeId Role { get; set; } = RoleTypeId.FacilityGuard;
+        public override RoleTypeId Role { get; set; } = RoleTypeId.NtfCaptain;
         public override List<string> Inventory { get; set; } = new List<string>()
         {
             ItemType.KeycardMTFCaptain.ToString(),
